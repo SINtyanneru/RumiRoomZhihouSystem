@@ -74,7 +74,7 @@ static const uint8_t sound_time_9[] = {
 };
 
 static const uint8_t sound_time_10[] = {
-	#embed "../sound/time/0.wav"
+	#embed "../sound/time/10.wav"
 };
 
 static const uint8_t sound_time_11[] = {
