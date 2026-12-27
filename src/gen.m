@@ -205,7 +205,7 @@ static NSData *build_announce(uint8_t hour) {
 		}
 	}
 
-	NSData *hour_voice = parse_wav(load_sound_time( ( (hour + 11) % 12 ) + 1 ));
+	NSData *hour_voice = parse_wav(load_sound_time(hour));
 	[out appendData:hour_voice];
 
 	NSData *sufix = parse_wav(load_sound_sufix());

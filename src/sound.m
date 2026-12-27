@@ -114,7 +114,11 @@ NSData *load_sound_pm() {
 }
 
 NSData *load_sound_time(uint8_t hour) {
-	switch (hour) {
+	if (hour == 12) {
+		return load_embeded_data(sound_time_12, sizeof(sound_time_12));
+	}
+
+	switch (( (hour + 11) % 12 ) + 1) {
 		case 0:
 			return load_embeded_data(sound_time_0, sizeof(sound_time_0));
 		case 1:
@@ -140,7 +144,7 @@ NSData *load_sound_time(uint8_t hour) {
 		case 11:
 			return load_embeded_data(sound_time_11, sizeof(sound_time_11));
 		case 12:
-			return load_embeded_data(sound_time_12, sizeof(sound_time_12));
+			return load_embeded_data(sound_time_0, sizeof(sound_time_12));
 
 		default:
 			return load_embeded_data(sound_time_0, sizeof(sound_time_0));
